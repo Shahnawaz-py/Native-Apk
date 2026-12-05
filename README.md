@@ -1,56 +1,89 @@
-# Welcome to your Expo app 👋
+# My First React Native App
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A personal learning project built with **React Native**, **Expo**, **Expo Router**, **TypeScript**, and **NativeWind (Tailwind CSS)**.
 
-## Get started
+Coming from a web/MERN background, this repository is my hands-on sandbox for learning mobile UI primitives, file-based mobile navigation, styling with NativeWind, and testing on a physical device with Expo Go.
 
-1. Install dependencies
+---
 
-   ```bash
-   npm install
-   ```
+## Tech Stack
 
-2. Start the app
+- **Framework:** [Expo](https://expo.dev/) & [React Native](https://reactnative.dev/)
+- **Routing:** [Expo Router](https://docs.expo.dev/router/introduction/) (file-based navigation)
+- **Language:** [TypeScript](https://www.typescriptlang.org/)
+- **Styling:** [NativeWind v4](https://www.nativewind.dev/) (Tailwind CSS for React Native)
+- **Safe Area:** `react-native-safe-area-context`
 
-   ```bash
-   npx expo start
-   ```
+---
 
-In the output, you'll find options to open the app in a
+## Project Structure
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
-
-```bash
-npm run reset-project
+```text
+my-app/
+├── src/
+│   └── app/
+│       ├── _layout.tsx        # Root layout & global CSS import
+│       └── index.tsx          # Main home screen
+├── assets/                    # App icons and images
+├── global.css                 # Tailwind directives
+├── babel.config.js            # Babel config with NativeWind preset
+├── metro.config.js            # Metro bundler config with NativeWind
+├── tailwind.config.js         # Tailwind content paths & theme config
+├── tsconfig.json              # TypeScript configuration
+└── package.json
 ```
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+---
 
-### Other setup steps
+## Learning Goals
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+- Understanding native components (`View`, `Text`, `TextInput`, `TouchableOpacity`, `SafeAreaView`, `FlatList`) vs. HTML/DOM elements.
+- Using **NativeWind** (`className`) and mobile Flexbox layouts (`flexDirection: 'column'` by default).
+- Navigating between screens using **Expo Router** (`Stack`, `Tabs`, `useRouter`).
+- Connecting a mobile frontend to a Node/Express + MongoDB backend (API requests, loading/error states, and token auth).
+- Running and debugging apps on a physical Android device via USB and **Expo Go**.
 
-## Learn more
+---
 
-To learn more about developing your project with Expo, look at the following resources:
+## Getting Started
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+### 1. Install Dependencies
 
-## Join the community
+```bash
+npm install
+```
 
-Join our community of developers creating universal apps.
+### 2. Start the Development Server
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+```bash
+npx expo start
+```
+
+*(If you update `babel.config.js`, `metro.config.js`, or `tailwind.config.js`, clear the Metro cache with `npx expo start -c`.)*
+
+---
+
+## Running on a Physical Android Phone (USB Cable)
+
+1. Enable **Developer Options** and **USB Debugging** on your Android phone.
+2. Connect your phone via USB and verify it is detected:
+   ```bash
+   adb devices
+   ```
+3. Forward the Metro bundler port over USB:
+   ```bash
+   adb reverse tcp:8081 tcp:8081
+   ```
+4. Start Expo (`npx expo start`) and press **`a`** in the terminal to open the app in **Expo Go**.
+
+---
+
+## Useful Commands
+
+| Command | Description |
+| :--- | :--- |
+| `npx expo start` | Start the Expo development server |
+| `npx expo start -c` | Start Expo and clear the Metro bundler cache |
+| `npx tsc --noEmit` | Run TypeScript type-checking |
+| `npm run lint` | Run Expo ESLint checks |
+| `npm run web` | Preview in the web browser |
